@@ -1,0 +1,13 @@
+# Tool versions shared by humans, CI and the factory's agents and gates.
+[tools]
+go = "1.25.5"
+golangci-lint = "2.8.0"
+
+# The factory's command gates run `mise run lint` and `mise run test`.
+[tasks.lint]
+description = "Vet and lint"
+run = ["go vet ./...", "golangci-lint run ./..."]
+
+[tasks.test]
+description = "Run the tests"
+run = "go test ./..."

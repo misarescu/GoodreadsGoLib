@@ -1,0 +1,6 @@
+# A shared Go library, a member of Frankie's Goodreads project (M15.1). Its
+# workflow and gates are Frankie's default; its release publishes a tag and a
+# GitHub Release (driver github-releases, D196), which is what services that
+# use it move to (D191 "after its release").
+stages:
+  - { name: library, driver: github-releases }
