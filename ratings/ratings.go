@@ -30,3 +30,17 @@ func Average(stars []int) (float64, error) {
 	}
 	return math.Round(float64(sum)/float64(len(stars))*10) / 10, nil
 }
+
+// Histogram returns how many ratings each star value has: index 0 counts one
+// star, index 4 counts five stars. A rating outside MinStars..MaxStars is an
+// error.
+func Histogram(stars []int) ([5]int, error) {
+	var counts [5]int
+	for _, s := range stars {
+		if s < MinStars || s > MaxStars {
+			return [5]int{}, ErrOutOfRange
+		}
+		counts[s-MinStars]++
+	}
+	return counts, nil
+}
