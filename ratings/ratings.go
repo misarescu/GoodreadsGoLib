@@ -35,7 +35,7 @@ func Average(stars []int) (float64, error) {
 // star, index 4 counts five stars. A rating outside MinStars..MaxStars is an
 // error.
 func Histogram(stars []int) ([5]int, error) {
-	var counts [MaxStars]int
+	var counts [5]int
 	for _, s := range stars {
 		if s < MinStars || s > MaxStars {
 			return [5]int{}, ErrOutOfRange
